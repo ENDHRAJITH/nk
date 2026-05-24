@@ -40,6 +40,15 @@ transporter.verify((error) => {
   }
 });
 
+// ─── SendGrid compatibility note ────────────────────────────────────
+// If you use SendGrid, set the Railway environment variables as:
+// EMAIL_HOST=smtp.sendgrid.net
+// EMAIL_PORT=587
+// EMAIL_USER=apikey
+// EMAIL_PASS=<your SendGrid API key>
+// EMAIL_FROM=NKCOMMERCEBOOKS <your-email@gmail.com>
+
+
 // ════════════════════════════════════════════════════════════════════
 // ROUTES
 // ════════════════════════════════════════════════════════════════════
