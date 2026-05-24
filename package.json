@@ -1,0 +1,22 @@
+{
+  "name": "files",
+  "version": "1.0.0",
+  "description": "``` nkcommercebooks/ ├── server.js              # Express backend ├── package.json ├── .env.example           # Copy this to .env ├── supabase-schema.sql    # Run this in Supabase ├── pdfs/ │   └── commerce-book.pdf  # ← PUT YOUR PDF HERE └── public/     ├── index.html         # Email entry page     ├── verified.html      # PDF download page     └── admin.html         # Admin dashboard ```",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.106.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "nodemailer": "^8.0.8",
+    "uuid": "^14.0.0"
+  }
+}

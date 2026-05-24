@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NKCOMMERCEBOOKS – Download PDF</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #e8c97e;
+      --gold-light: #f5dfa0;
+      --dark: #0f0f1a;
+      --dark2: #1a1a2e;
+      --text: #e8e8f0;
+      --text-muted: #8888a8;
+      --success: #4ade80;
+      --error: #f87171;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(74,222,128,0.05) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 80% 80%, rgba(232,201,126,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.12;
+      animation: float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .orb1 { width: 350px; height: 350px; background: var(--success); top: -80px; right: 10%; }
+    .orb2 { width: 300px; height: 300px; background: var(--gold); bottom: -80px; left: 10%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(15px, -20px); }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      padding: 24px;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .logo-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--gold), #c9973e);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(232,201,126,0.25);
+    }
+
+    .logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    /* States */
+    .state { display: none; }
+    .state.active { display: block; animation: fadeUp 0.6s ease both; }
+
+    /* SUCCESS STATE */
+    .success-card {
+      background: rgba(26, 26, 46, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(74,222,128,0.15);
+      border-radius: 20px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .check-circle {
+      width: 80px; height: 80px;
+      background: rgba(74,222,128,0.1);
+      border: 2px solid rgba(74,222,128,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 36px;
+      animation: pop 0.5s ease 0.3s both;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .success-name {
+      color: var(--gold);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .book-preview {
+      background: rgba(232,201,126,0.06);
+      border: 1px solid rgba(232,201,126,0.12);
+      border-radius: 14px;
+      padding: 20px;
+      margin: 24px 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .book-icon {
+      font-size: 40px;
+      flex-shrink: 0;
+    }
+
+    .book-info .title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .book-info .meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .download-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--gold), #c9973e);
+      color: #1a1a2e;
+      border: none;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 24px rgba(232,201,126,0.3);
+      text-decoration: none;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(232,201,126,0.4);
+    }
+
+    .download-btn:active { transform: translateY(0); }
+
+    .download-btn .spinner {
+      width: 20px; height: 20px;
+      border: 2px solid rgba(26,26,46,0.3);
+      border-top-color: #1a1a2e;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .download-btn.loading .btn-text { display: none; }
+    .download-btn.loading .spinner { display: block; }
+
+    .security-note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ERROR / EXPIRED / INVALID STATES */
+    .error-card {
+      background: rgba(26, 26, 46, 0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(248,113,113,0.15);
+      border-radius: 20px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .error-icon {
+      font-size: 56px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .error-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--error);
+      margin-bottom: 12px;
+    }
+
+    .error-msg {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover { background: rgba(255,255,255,0.1); }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .download-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(232,201,126,0.08);
+      border: 1px solid rgba(232,201,126,0.15);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <div class="wrapper">
+    <div class="logo">
+      <div class="logo-icon">📚</div>
+      <h1>NKCOMMERCEBOOKS</h1>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="state" id="successState">
+      <div class="success-card">
+        <div class="check-circle">✅</div>
+        <div class="success-title">Email Verified!</div>
+        <div class="success-name" id="welcomeName"></div>
+
+        <div class="book-preview">
+          <div class="book-icon">📖</div>
+          <div class="book-info">
+            <div class="title">Commerce Study Material – Full Notes</div>
+            <div class="meta">PDF · NKCOMMERCEBOOKS · 2024 Edition</div>
+          </div>
+        </div>
+
+        <button class="download-btn" id="downloadBtn" onclick="downloadPDF()">
+          <span class="btn-text">⬇️ Download PDF Now</span>
+          <div class="spinner"></div>
+        </button>
+
+        <div class="security-note">🔒 Secure link · Valid for 24 hours</div>
+
+        <div id="downloadCountBadge" style="text-align:center; display:none;">
+          <div class="download-count" id="downloadCountText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPIRED STATE -->
+    <div class="state" id="expiredState">
+      <div class="error-card">
+        <span class="error-icon">⏰</span>
+        <div class="error-title">Link Expired</div>
+        <div class="error-msg">
+          Your verification link has expired (valid for 24 hours only).<br>
+          Please register again to get a fresh link.
+        </div>
+        <a href="/" class="back-btn">← Get New Link</a>
+      </div>
+    </div>
+
+    <!-- INVALID STATE -->
+    <div class="state" id="invalidState">
+      <div class="error-card">
+        <span class="error-icon">❌</span>
+        <div class="error-title">Invalid Link</div>
+        <div class="error-msg">
+          This verification link is invalid or has already been used.<br>
+          Please register with your email again.
+        </div>
+        <a href="/" class="back-btn">← Go Back</a>
+      </div>
+    </div>
+
+    <!-- ERROR STATE -->
+    <div class="state" id="errorState">
+      <div class="error-card">
+        <span class="error-icon">⚠️</span>
+        <div class="error-title">Something Went Wrong</div>
+        <div class="error-msg">
+          We encountered an error. Please try again or contact us.
+        </div>
+        <a href="/" class="back-btn">← Try Again</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Dynamic API Base URL
+    const API_BASE_URL = window.location.hostname === 'localhost' 
+      ? 'http://localhost:3000'
+      : `${window.location.protocol}//${window.location.hostname}:3000`;
+    
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+    const name = params.get('name');
+    const status = params.get('status');
+    let downloadCount = 0;
+
+    function showState(id) {
+      document.querySelectorAll('.state').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Determine which state to show
+    if (status === 'expired') {
+      showState('expiredState');
+    } else if (status === 'invalid') {
+      showState('invalidState');
+    } else if (status === 'error') {
+      showState('errorState');
+    } else if (token) {
+      showState('successState');
+      if (name) {
+        document.getElementById('welcomeName').textContent = `Welcome, ${decodeURIComponent(name)}! Your email is verified.`;
+      }
+    } else {
+      showState('invalidState');
+    }
+
+    async function downloadPDF() {
+      const btn = document.getElementById('downloadBtn');
+
+      // Track download
+      try {
+        await fetch(`${API_BASE_URL}/api/track-download`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token })
+        });
+        downloadCount++;
+        const badge = document.getElementById('downloadCountBadge');
+        const text = document.getElementById('downloadCountText');
+        text.innerHTML = `📥 Downloaded ${downloadCount} time${downloadCount > 1 ? 's' : ''} this session`;
+        badge.style.display = 'block';
+      } catch (e) { /* non-blocking */ }
+
+      // Trigger download
+      const link = document.createElement('a');
+      link.href = `${API_BASE_URL}/api/download-pdf?token=${token}`;
+      link.download = 'NKCommerceBooks-StudyMaterial.pdf';
+      link.click();
+    }
+  </script>
+</body>
+</html>
